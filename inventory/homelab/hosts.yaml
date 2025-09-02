@@ -1,0 +1,31 @@
+all:
+  hosts:
+    kube-main:
+      ansible_host: 192.168.178.87
+      ip: 192.168.178.87
+      access_ip: 192.168.178.87
+    kube-worker1:
+      ansible_host: 192.168.178.88
+      ip: 192.168.178.88
+      access_ip: 192.168.178.88
+    kube-worker2:
+      ansible_host: 192.168.178.89
+      ip: 192.168.178.89
+      access_ip: 192.168.178.89
+  children:
+    kube_control_plane:
+      hosts:
+        kube-main:
+    kube_node:
+      hosts:
+        kube-worker1:
+        kube-worker2:
+    etcd:
+      hosts:
+        kube-main:
+    k8s_cluster:
+      children:
+        kube_control_plane:
+        kube_node:
+    calico_rr:
+      hosts: {}
